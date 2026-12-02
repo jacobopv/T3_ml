@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Tasador de viviendas en línea basado en regresión lineal. Calcula el valor estimado en pesos colombianos (COP) según el área en metros cuadrados."
+  />
+  <meta name="robots" content="index, follow" />
+  <title>Tasador de Viviendas | Estimación de Precios en COP</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+</head>
+<body class="bg-dark text-light d-flex flex-column min-vh-100 justify-content-center align-items-center py-4">
+
+  <main class="container" style="max-width: 440px;">
+    <div class="card bg-black bg-opacity-50 border border-secondary border-opacity-50 shadow rounded-4 p-4 p-md-5">
+      <div class="text-center mb-4">
+        <i class="bi bi-house-fill text-info fs-1" aria-hidden="true"></i>
+        <h1 class="h3 fw-bold mt-2 mb-0 text-white">Tasador de Viviendas</h1>
+      </div>
+
+      <form method="post" action="{% url 'tasador:index' %}">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label for="areaM2" class="form-label fw-medium text-light">
+            Área de la vivienda (m²)
+          </label>
+          <div class="input-group input-group-lg">
+            <span class="input-group-text bg-dark border-secondary text-info" aria-hidden="true">
+              <i class="bi bi-rulers"></i>
+            </span>
+            <input
+              type="number"
+              step="any"
+              min="0.1"
+              max="10000"
+              id="areaM2"
+              name="area_m2"
+              value="{{ area_ingresada }}"
+              class="form-control bg-dark text-white border-secondary"
+              placeholder="Ej: 85.5"
+              required
+            />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-info text-dark btn-lg w-100 fw-bold">
+          <i class="bi bi-calculator me-2" aria-hidden="true"></i>Calcular Precio
+        </button>
+      </form>
+
+      {% if precio is not None %}
+      <div class="mt-4 pt-3 border-top border-secondary border-opacity-50" role="status" aria-live="polite">
+        <div class="text-info fw-bold mb-1">
+          <i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i>Predicción Exitosa
+        </div>
+        <p class="text-light mb-2 small">
+          Una vivienda de <strong class="text-white">{{ area_m2 }} m²</strong> tiene un valor estimado de:
+        </p>
+        <div class="bg-info text-dark fw-bold fs-5 px-3 py-2 rounded-2 d-inline-block">${{ precio|floatformat:"2g" }} COP</div>
+      </div>
+      {% endif %}
+
+      {% if error %}
+      <div class="alert alert-danger mt-4 mb-0 rounded-3 small" role="alert">{{ error }}</div>
+      {% endif %}
+    </div>
+
+    <footer class="text-center text-light small mt-4">
+      Jacobo Paniagua - Ficha: 3494620 - Programa de formacion: Analisis y desarrollo de software
+    </footer>
+  </main>
+</body>
+</html>
